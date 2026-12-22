@@ -5,72 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мой музыкальный уголок</title>
 <style>
-  /* ... стили можно оставить из прошлого сообщения, они не менялись ... */
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --bg:#0b0b10;--panel:#14141c;--panel2:#1a1a24;
-    --border:rgba(255,255,255,.08);--text:#eaeaf2;--muted:#8a8a9a;
-    --accent:#7c5cff;--accent2:#00d4ff;
+    --bg:#f2ece1; --panel:#fbf8f2; --panel2:#ebe2d1;
+    --border:rgba(47,111,78,.18); --text:#223127; --muted:#6b7a6d;
+    --accent:#2f6f4e; --accent2:#b08952;
+    --shadow:0 10px 28px rgba(47,111,78,.12);
   }
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
     background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;padding-bottom:92px}
   .app{max-width:1100px;margin:0 auto;padding:0 20px}
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-  nav .app{display:flex;align-items:center;gap:14px;height:56px;padding-bottom:0}
-  .logo{font-weight:800;letter-spacing:-.02em;flex:none}.logo span{color:var(--accent)}
-  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+  nav{position:sticky;top:0;z-index:50;background:rgba(242,236,225,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  nav .app{display:flex;align-items:center;gap:14px;height:58px;padding-bottom:0}
+  .logo{font-weight:800;letter-spacing:-.02em;flex:none;color:var(--accent)}.logo span{color:var(--accent2)}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end;padding-bottom:2px}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{padding:7px 12px;border-radius:9px;cursor:pointer;font-size:.82rem;color:var(--muted);transition:.2s;border:1px solid transparent;background:none;font-family:inherit;white-space:nowrap;flex:none}
-  .tab:hover{color:var(--text)}.tab.active{color:#fff;background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.4)}
+  .tab{padding:8px 13px;border-radius:10px;cursor:pointer;font-size:.82rem;color:var(--muted);transition:.2s;border:1px solid transparent;background:none;font-family:inherit;white-space:nowrap;flex:none}
+  .tab:hover{color:var(--accent)}.tab.active{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:0 4px 12px rgba(47,111,78,.25)}
   .view{display:none;padding-top:26px}.view.active{display:block}
-  h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin-bottom:6px}
+  h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin-bottom:6px;color:#1c2a20}
   .sub{color:var(--muted);margin-bottom:22px;font-size:.9rem}
   h2{font-size:1.2rem;margin:24px 0 12px;letter-spacing:-.01em}
-  .wave-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .wave-art{width:88px;height:88px;border-radius:14px;flex:none;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.9rem}
-  .wave-meta{flex:1;min-width:180px}.wave-meta .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent2);margin-bottom:4px}
+  .wave-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .wave-art{width:88px;height:88px;border-radius:14px;flex:none;background:linear-gradient(135deg,var(--accent),#4f8f6c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+  .wave-meta{flex:1;min-width:180px}.wave-meta .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent2);margin-bottom:4px;font-weight:700}
   .wave-meta .name{font-size:1.05rem;font-weight:700}.wave-meta .artist{color:var(--muted);font-size:.86rem}
   .btn{padding:9px 17px;border-radius:10px;border:none;cursor:pointer;font-weight:600;font-size:.84rem;font-family:inherit;transition:.2s}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),#5a3ff0);color:#fff}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,92,255,.35)}
-  .btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)}
-  .track-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-  .track{display:flex;align-items:center;gap:13px;padding:10px 13px;border-radius:12px;background:var(--panel);border:1px solid transparent;transition:.15s;cursor:pointer}
-  .track:hover{background:var(--panel2);border-color:var(--border)}
-  .track-art{width:42px;height:42px;border-radius:8px;flex:none;overflow:hidden;background:#2a2a3a;display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(47,111,78,.28)}
+  .btn-primary:hover{background:#255b3f;transform:translateY(-1px)}
+  .track-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .track{display:flex;align-items:center;gap:13px;padding:10px 13px;border-radius:12px;background:var(--panel);border:1px solid var(--border);transition:.15s;cursor:pointer;box-shadow:0 3px 10px rgba(47,111,78,.05)}
+  .track:hover{background:var(--panel2);border-color:var(--accent)}
+  .track-art{width:42px;height:42px;border-radius:8px;flex:none;overflow:hidden;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:1rem}
   .track-art img{width:100%;height:100%;object-fit:cover}
   .track-info{flex:1;min-width:0}.track-name{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .track-artist{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .track-source{font-size:.68rem;color:var(--accent2);margin-left:6px}
+  .track-source{font-size:.66rem;color:#fff;background:var(--accent2);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
   .track-play{background:none;border:none;color:var(--accent);cursor:pointer;font-size:1rem;padding:5px}
   .search-bar{display:flex;gap:9px;margin-bottom:16px}
-  .search-bar input{flex:1;padding:11px 15px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.9rem;font-family:inherit;outline:none}
-  .search-status{color:var(--accent2);font-size:.82rem;margin-bottom:10px;min-height:18px}
+  .search-bar input{flex:1;padding:12px 15px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.92rem;font-family:inherit;outline:none}
+  .search-bar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,78,.12)}
+  .search-status{color:var(--accent);font-size:.84rem;margin-bottom:8px;min-height:18px;font-weight:600}
   .search-source{color:var(--muted);font-size:.75rem;margin-bottom:10px}
   .game-setup{display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap}
-  .game-setup input{flex:1;min-width:180px;padding:11px 15px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.9rem;font-family:inherit;outline:none}
-  .game-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center}
+  .game-setup input{flex:1;min-width:180px;padding:12px 15px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.92rem;font-family:inherit;outline:none}
+  .game-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center;box-shadow:var(--shadow)}
+  .game-progress{color:var(--muted);font-size:.84rem;margin-bottom:12px}
+  .game-question{font-size:1.2rem;font-weight:700;margin-bottom:18px}
   .game-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:520px;margin:0 auto}
-  .option{padding:12px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);cursor:pointer;font-size:.85rem;transition:.15s;font-family:inherit;color:var(--text);text-align:left}
-  .option.correct{background:rgba(0,200,120,.2);border-color:#00c878}.option.wrong{background:rgba(255,60,60,.15);border-color:#ff3c3c}
+  .option{padding:12px;border-radius:11px;background:var(--panel2);border:1px solid var(--border);cursor:pointer;font-size:.85rem;transition:.15s;font-family:inherit;color:var(--text);text-align:left}
+  .option:hover{background:#e3d8c3;border-color:var(--accent)}
+  .option.correct{background:rgba(47,111,78,.22);border-color:var(--accent);font-weight:700}
+  .option.wrong{background:rgba(190,60,60,.15);border-color:#be3c3c}
+  .game-score{margin-top:16px;color:var(--accent);font-weight:700;font-size:.9rem}
   .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+  .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(47,111,78,.06)}
+  .stat-card h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+  .stat-big{font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+  .bar-row{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:.82rem}
+  .bar-label{width:120px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+  .bar-track{flex:1;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .bar-val{width:44px;text-align:right;font-size:.76rem;color:var(--muted);flex:none}
   .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
   .setting-row:last-child{border-bottom:none}
-  .setting-row input[type=text]{padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;font-size:.82rem;width:280px;max-width:100%}
-  .player-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(18,18,26,.97);backdrop-filter:blur(16px);border-top:1px solid var(--border)}
+  .setting-label{font-size:.9rem;font-weight:700}
+  .setting-desc{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .setting-row input[type=text]{padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font-family:inherit;font-size:.82rem;width:280px;max-width:100%}
+  .player-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(251,248,242,.98);backdrop-filter:blur(16px);border-top:1px solid var(--border);box-shadow:0 -6px 24px rgba(47,111,78,.12)}
   .player-inner{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
-  .player-art{width:48px;height:48px;border-radius:8px;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+  .player-art{width:48px;height:48px;border-radius:10px;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
   .player-art img{width:100%;height:100%;object-fit:cover}
-  .player-meta{flex:1;min-width:0}.player-title{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player-meta{flex:1;min-width:0}.player-title{font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .player-artist{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .player-controls{display:flex;align-items:center;gap:8px;flex:none}
-  .player-btn{background:none;border:none;color:var(--text);cursor:pointer;font-size:1.1rem;padding:6px;border-radius:8px}
-  .player-btn.play{font-size:1.4rem;color:var(--accent)}
+  .player-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1rem;padding:8px 12px;border-radius:10px}
+  .player-btn.play{background:var(--accent);color:#fff;border-color:var(--accent);font-size:1.15rem;padding:8px 16px}
   .progress-wrap{flex:1;display:flex;align-items:center;gap:9px;min-width:100px}
-  .progress-bar{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+  .progress-bar{flex:1;height:6px;background:var(--panel2);border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
   .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;width:0%;transition:width .1s linear}
+  .time-label{font-size:.7rem;color:var(--muted);flex:none;width:38px;text-align:right}
   .volume-wrap{display:flex;align-items:center;gap:6px;flex:none}
-  @media(max-width:640px){.progress-wrap{display:none}.profile-grid{grid-template-columns:1fr}.game-options{grid-template-columns:1fr}.logo{display:none}.tabs{justify-content:flex-start}.volume-wrap{display:none}.setting-row input[type=text]{width:100%}}
+  .volume-wrap input{width:70px;accent-color:var(--accent)}
+  @media(max-width:640px){
+    .progress-wrap{display:none}.player-inner{gap:10px;padding:8px 14px}
+    .profile-grid{grid-template-columns:1fr}.game-options{grid-template-columns:1fr}
+    .logo{display:none}.tabs{justify-content:flex-start}.volume-wrap{display:none}
+    .setting-row input[type=text]{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -92,7 +114,7 @@
 <div class="app">
   <section class="view active" id="view-wave">
     <h1>Моя волна</h1>
-    <p class="sub">Тренды Audius + рекомендации Last.fm (если введён ключ)</p>
+    <p class="sub">Свежие тренды Audius + рекомендации</p>
     <div class="wave-card">
       <div class="wave-art" id="wave-art">🎧</div>
       <div class="wave-meta">
@@ -108,9 +130,9 @@
 
   <section class="view" id="view-search">
     <h1>Поиск</h1>
-    <p class="sub">Ищем по Audius, Hearthis, iTunes, Deezer и YouTube</p>
+    <p class="sub">Audius · iTunes · Deezer · Hearthis · YouTube · Verome</p>
     <div class="search-bar">
-      <input id="search-input" type="text" placeholder="Например: Radiohead">
+      <input id="search-input" type="text" placeholder="Например: Radiohead или Daft Punk">
       <button class="btn btn-primary" id="search-btn">Найти</button>
     </div>
     <div class="search-status" id="search-status"></div>
@@ -120,7 +142,7 @@
 
   <section class="view" id="view-playlist">
     <h1>Плейлист</h1>
-    <p class="sub">Сохранённые треки (демо)</p>
+    <p class="sub">Сохранённые треки</p>
     <div class="track-list" id="playlist-tracks"></div>
   </section>
 
@@ -142,10 +164,10 @@
 
   <section class="view" id="view-profile">
     <h1>Профиль</h1>
-    <p class="sub" id="profile-username">@demo</p>
+    <p class="sub" id="profile-username">@demo_listener</p>
     <div class="profile-grid">
-      <div class="stat-card"><h3>Всего прослушиваний</h3><div class="stat-big" id="stat-total">—</div></div>
-      <div class="stat-card"><h3>Уникальных артистов</h3><div class="stat-big" id="stat-artists">—</div></div>
+      <div class="stat-card"><h3>Всего прослушиваний</h3><div class="stat-big" id="stat-total">0</div></div>
+      <div class="stat-card"><h3>Уникальных артистов</h3><div class="stat-big" id="stat-artists">0</div></div>
     </div>
     <div class="stat-card" style="margin-top:16px"><h3>Топ артистов</h3><div id="top-artists"></div></div>
     <div class="stat-card" style="margin-top:16px"><h3>Топ треков</h3><div id="top-tracks"></div></div>
@@ -153,12 +175,20 @@
 
   <section class="view" id="view-settings">
     <h1>Настройки</h1>
-    <p class="sub">Ключи хранятся в браузере (localStorage)</p>
+    <p class="sub">Ключи сохраняются в браузере</p>
     <div class="stat-card">
-      <div class="setting-row"><div><div class="setting-label">YouTube API ключ</div><div class="setting-desc">Необязателен. Без него работают Audius, Hearthis, iTunes, Deezer.</div></div><input type="text" id="set-yt-key" placeholder="AIza…"></div>
-      <div class="setting-row"><div><div class="setting-label">Last.fm API ключ</div><div class="setting-desc">Бесплатно: last.fm/api/account/create. Даёт рекомендации и чарты.</div></div><input type="text" id="set-lastfm-key" placeholder="Last.fm key"></div>
-      <div class="setting-row"><div><div class="setting-label">Jamendo Client ID</div><div class="setting-desc">Бесплатно: devportal.jamendo.com. Creative Commons музыка.</div></div><input type="text" id="set-jamendo-id" placeholder="Client ID"></div>
-      <div class="setting-row"><div><div class="setting-label">Громкость</div></div><input type="range" id="set-volume" min="0" max="100" value="80"></div>
+      <div class="setting-row">
+        <div><div class="setting-label">YouTube API ключ</div><div class="setting-desc">Необязателен. Без него работают Audius, iTunes, Deezer, Hearthis, Verome.</div></div>
+        <input type="text" id="set-yt-key" placeholder="AIza…">
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Last.fm API ключ</div><div class="setting-desc">Бесплатно: last.fm/api/account/create</div></div>
+        <input type="text" id="set-lastfm-key" placeholder="Last.fm key">
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Громкость</div></div>
+        <input type="range" id="set-volume" min="0" max="100" value="80">
+      </div>
     </div>
   </section>
 </div>
@@ -166,10 +196,24 @@
 <div class="player-bar">
   <div class="player-inner">
     <div class="player-art" id="player-art">🎵</div>
-    <div class="player-meta"><div class="player-title" id="player-title">Ничего не играет</div><div class="player-artist" id="player-artist"></div></div>
-    <div class="progress-wrap"><span class="time-label" id="time-current">0:00</span><div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div><span class="time-label" id="time-total">0:00</span></div>
-    <div class="player-controls"><button class="player-btn play" id="btn-play">▶</button></div>
-    <div class="volume-wrap"><input type="range" id="volume-slider" min="0" max="100" value="80"></div>
+    <div class="player-meta">
+      <div class="player-title" id="player-title">Ничего не играет</div>
+      <div class="player-artist" id="player-artist"></div>
+    </div>
+    <div class="progress-wrap">
+      <span class="time-label" id="time-current">0:00</span>
+      <div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="time-label" id="time-total">0:00</span>
+    </div>
+    <div class="player-controls">
+      <button class="player-btn" id="btn-prev">⏮</button>
+      <button class="player-btn play" id="btn-play">▶</button>
+      <button class="player-btn" id="btn-next">⏭</button>
+    </div>
+    <div class="volume-wrap">
+      <button class="player-btn" id="btn-mute">🔊</button>
+      <input type="range" id="volume-slider" min="0" max="100" value="80">
+    </div>
   </div>
 </div>
 
@@ -177,151 +221,109 @@
 <audio id="audio-player" style="display:none"></audio>
 
 <script>
-/* ============================================================
-   КОНФИГ
-   ============================================================ */
-const CORS_PROXY = 'https://proxy.cors.dev/?url=';
-const SETTINGS_KEY = 'mymusic_settings_v3';
-let settings = { ytKey: '', lastfmKey: '', jamendoId: '', volume: 80 };
+const SETTINGS_KEY = 'mymusic_settings_v5';
+let settings = { ytKey:'', lastfmKey:'', volume:80, autoplayNext:true };
 
-function loadSettings() {
-  try { const raw = localStorage.getItem(SETTINGS_KEY); if (raw) settings = { ...settings, ...JSON.parse(raw) }; } catch(e) {}
-  document.getElementById('set-yt-key').value = settings.ytKey || '';
-  document.getElementById('set-lastfm-key').value = settings.lastfmKey || '';
-  document.getElementById('set-jamendo-id').value = settings.jamendoId || '';
-  document.getElementById('set-volume').value = settings.volume;
-  document.getElementById('volume-slider').value = settings.volume;
+function loadSettings(){
+  try{const raw=localStorage.getItem(SETTINGS_KEY);if(raw)settings={...settings,...JSON.parse(raw)};}catch(e){}
+  const yt=document.getElementById('set-yt-key'), lf=document.getElementById('set-lastfm-key'), vol=document.getElementById('set-volume'), vs=document.getElementById('volume-slider');
+  if(yt)yt.value=settings.ytKey||''; if(lf)lf.value=settings.lastfmKey||''; if(vol)vol.value=settings.volume; if(vs)vs.value=settings.volume;
 }
-function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch(e) {} }
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch(e){}}
 
-/* ============================================================
-   ДВОЙНОЙ ПЛЕЕР
-   ============================================================ */
-let ytPlayer = null, ytReady = false;
-let audioPlayer = document.getElementById('audio-player');
-let currentMode = null, currentTrack = null, queue = [], queueIndex = -1;
+let ytPlayer=null, ytReady=false;
+const audioPlayer=document.getElementById('audio-player');
+let currentMode=null, currentTrack=null, queue=[], queueIndex=-1;
 
-function loadYouTubeAPI() {
-  return new Promise(resolve => {
-    if (window.YT && window.YT.Player) return resolve();
-    window.onYouTubeIframeAPIReady = () => resolve();
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
+function loadYouTubeAPI(timeoutMs=5000){
+  return new Promise(resolve=>{
+    if(window.YT&&window.YT.Player)return resolve(true);
+    let done=false; const finish=ok=>{if(!done){done=true;resolve(ok);}};
+    window.onYouTubeIframeAPIReady=()=>finish(true);
+    const tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; tag.onerror=()=>finish(false);
+    document.head.appendChild(tag); setTimeout(()=>finish(false),timeoutMs);
   });
 }
-async function initPlayer() {
-  await loadYouTubeAPI();
-  ytPlayer = new YT.Player('yt-host', {
-    height: '1', width: '1',
-    playerVars: { autoplay: 0, controls: 0, enablejsapi: 1, origin: location.origin },
-    events: { onReady: () => { ytReady = true; ytPlayer.setVolume(settings.volume); }, onStateChange: onYTStateChange }
-  });
-  audioPlayer.volume = settings.volume / 100;
-  audioPlayer.onended = () => { if (settings.autoplayNext) playNext(); };
-  audioPlayer.ontimeupdate = updateProgress;
-  audioPlayer.onloadedmetadata = updateProgress;
-}
-function onYTStateChange(e) {
-  const playBtn = document.getElementById('btn-play');
-  if (e.data === YT.PlayerState.PLAYING) { playBtn.textContent = '⏸'; startProgressTimer(); }
-  else if (e.data === YT.PlayerState.PAUSED) playBtn.textContent = '▶';
-  else if (e.data === YT.PlayerState.ENDED) { playBtn.textContent = '▶'; if (settings.autoplayNext) playNext(); }
-}
-let progressTimer = null;
-function startProgressTimer() { clearInterval(progressTimer); progressTimer = setInterval(updateProgress, 300); }
-function updateProgress() {
-  let cur = 0, dur = 0;
-  if (currentMode === 'youtube' && ytPlayer?.getCurrentTime) { cur = ytPlayer.getCurrentTime() || 0; dur = ytPlayer.getDuration() || 0; }
-  else if (currentMode === 'audio') { cur = audioPlayer.currentTime || 0; dur = audioPlayer.duration || 0; }
-  document.getElementById('time-current').textContent = fmtTime(cur);
-  document.getElementById('time-total').textContent = fmtTime(dur);
-  document.getElementById('progress-fill').style.width = dur ? (cur/dur*100)+'%' : '0%';
-}
-function fmtTime(s) { if (!s || !isFinite(s)) return '0:00'; const m = Math.floor(s/60), sec = Math.floor(s%60); return m + ':' + (sec<10?'0':'') + sec; }
 
-function playTrack(track) {
-  if (!track) return; currentTrack = track;
-  document.getElementById('player-title').textContent = track.title || 'Трек';
-  document.getElementById('player-artist').textContent = track.artist || '';
-  const art = document.getElementById('player-art');
-  art.innerHTML = track.thumbnail ? `<img src="${track.thumbnail}" alt="">` : '🎵';
-  if (track.audioUrl) {
-    currentMode = 'audio'; audioPlayer.src = track.audioUrl; audioPlayer.volume = settings.volume / 100;
-    audioPlayer.play().then(() => { document.getElementById('btn-play').textContent = '⏸'; startProgressTimer(); }).catch(e => console.warn(e));
-  } else if (track.videoId && ytReady) {
-    currentMode = 'youtube'; ytPlayer.loadVideoById(track.videoId); ytPlayer.setVolume(settings.volume);
+async function initPlayer(){
+  audioPlayer.volume=(settings.volume||80)/100;
+  audioPlayer.onended=()=>{if(settings.autoplayNext)playNext();};
+  audioPlayer.ontimeupdate=updateProgress; audioPlayer.onloadedmetadata=updateProgress;
+  const ok=await loadYouTubeAPI(5000);
+  if(!ok){console.warn('YouTube API недоступен');return;}
+  try{
+    ytPlayer=new YT.Player('yt-host',{height:'1',width:'1',playerVars:{autoplay:0,controls:0,enablejsapi:1,origin:location.origin},events:{onReady:()=>{ytReady=true;ytPlayer.setVolume(settings.volume||80);},onStateChange:onYTStateChange}});
+  }catch(e){console.warn('YT init error',e);}
+}
+
+function onYTStateChange(e){
+  const btn=document.getElementById('btn-play');
+  if(e.data===YT.PlayerState.PLAYING){btn.textContent='⏸';startProgressTimer();}
+  else if(e.data===YT.PlayerState.PAUSED)btn.textContent='▶';
+  else if(e.data===YT.PlayerState.ENDED){btn.textContent='▶';if(settings.autoplayNext)playNext();}
+}
+
+let progressTimer=null;
+function startProgressTimer(){clearInterval(progressTimer);progressTimer=setInterval(updateProgress,300);}
+function updateProgress(){
+  let cur=0,dur=0;
+  if(currentMode==='youtube'&&ytPlayer&&ytPlayer.getCurrentTime){cur=ytPlayer.getCurrentTime()||0;dur=ytPlayer.getDuration()||0;}
+  else if(currentMode==='audio'){cur=audioPlayer.currentTime||0;dur=audioPlayer.duration||0;}
+  document.getElementById('time-current').textContent=fmtTime(cur);
+  document.getElementById('time-total').textContent=fmtTime(dur);
+  document.getElementById('progress-fill').style.width=dur?(cur/dur*100)+'%':'0%';
+}
+function fmtTime(s){if(!s||!isFinite(s))return '0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+
+function playTrack(track){
+  if(!track)return; currentTrack=track;
+  document.getElementById('player-title').textContent=track.title||'Трек';
+  document.getElementById('player-artist').textContent=track.artist||'';
+  const art=document.getElementById('player-art');
+  art.innerHTML=track.thumbnail?`<img src="${track.thumbnail}" alt="">`:'🎵';
+  if(track.audioUrl){
+    currentMode='audio'; audioPlayer.src=track.audioUrl; audioPlayer.volume=(settings.volume||80)/100;
+    audioPlayer.play().then(()=>{document.getElementById('btn-play').textContent='⏸';startProgressTimer();}).catch(e=>{console.warn(e);document.getElementById('player-title').textContent='Нажми ещё раз ▶';});
+  }else if(track.videoId&&ytReady){
+    currentMode='youtube'; ytPlayer.loadVideoById(track.videoId); ytPlayer.setVolume(settings.volume||80);
+  }else{
+    document.getElementById('player-title').textContent=track.title+' (нет потока)';
   }
 }
-function togglePlay() {
-  const btn = document.getElementById('btn-play');
-  if (currentMode === 'audio') { if (audioPlayer.paused) { audioPlayer.play(); btn.textContent = '⏸'; } else { audioPlayer.pause(); btn.textContent = '▶'; } }
-  else if (currentMode === 'youtube' && ytPlayer && ytReady) {
-    const st = ytPlayer.getPlayerState();
-    if (st === YT.PlayerState.PLAYING) { ytPlayer.pauseVideo(); btn.textContent = '▶'; } else { ytPlayer.playVideo(); btn.textContent = '⏸'; }
-  }
+
+function togglePlay(){
+  const btn=document.getElementById('btn-play');
+  if(currentMode==='audio'){ if(audioPlayer.paused){audioPlayer.play();btn.textContent='⏸';}else{audioPlayer.pause();btn.textContent='▶';} }
+  else if(currentMode==='youtube'&&ytPlayer&&ytReady){const st=ytPlayer.getPlayerState();if(st===YT.PlayerState.PLAYING){ytPlayer.pauseVideo();btn.textContent='▶';}else{ytPlayer.playVideo();btn.textContent='⏸';}}
 }
-function playNext() { if (!queue.length) return; queueIndex = (queueIndex + 1) % queue.length; playTrack(queue[queueIndex]); }
+function playNext(){if(!queue.length)return;queueIndex=(queueIndex+1)%queue.length;playTrack(queue[queueIndex]);}
+function playPrev(){if(!queue.length)return;queueIndex=(queueIndex-1+queue.length)%queue.length;playTrack(queue[queueIndex]);}
 
 /* ============================================================
    ИСТОЧНИКИ
    ============================================================ */
-// 1. AUDIUS (без ключа, полные треки, тренды)
-async function searchAudius(query) {
-  const url = `https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=my-music-site`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('Audius HTTP ' + res.status);
-  const data = await res.json();
-  return (data.data || []).map(t => ({
-    id: 'audius-' + t.id, title: t.title, artist: t.user?.name || 'Audius',
-    thumbnail: t.artwork?.['150x150'] || '',
-    audioUrl: `https://discoveryprovider.audius.co/v1/tracks/${t.id}/stream?app_name=my-music-site`,
-    source: 'Audius'
-  }));
+const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+
+function mapAudius(t){
+  return {
+    id:'audius-'+t.id, title:t.title||'Без названия', artist:t.user?.name||'Audius',
+    thumbnail:t.artwork?.['150x150']||'',
+    audioUrl:`https://api.audius.co/v1/tracks/${t.id}/stream?app_name=my-music-site`,
+    source:'Audius'
+  };
 }
 
-async function getAudiusTrending() {
-  const url = `https://discoveryprovider.audius.co/v1/tracks/trending?app_name=my-music-site&limit=10&time=week`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('Audius trending HTTP ' + res.status);
-  const data = await res.json();
-  return (data.data || []).map(t => ({
-    id: 'audius-' + t.id, title: t.title, artist: t.user?.name || 'Audius',
-    thumbnail: t.artwork?.['150x150'] || '',
-    audioUrl: `https://discoveryprovider.audius.co/v1/tracks/${t.id}/stream?app_name=my-music-site`,
-    source: 'Audius'
-  }));
+async function searchAudius(query){
+  const urls=[
+    `https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=my-music-site`,
+    `https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=my-music-site`
+  ];
+  for(const url of urls){
+    try{const res=await fetch(url);if(!res.ok)continue;const data=await res.json();if(data.data&&data.data.length)return data.data.map(mapAudius);}catch(e){}
+  }
+  throw new Error('Audius недоступен');
 }
 
-// 2. HEARTHIS (без ключа)
-async function searchHearthis(query) {
-  const url = `https://api.hearthis.at/search/?q=${encodeURIComponent(query)}&count=10`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('Hearthis HTTP ' + res.status);
-  const data = await res.json();
-  return (data || []).map(t => ({
-    id: 'hearthis-' + t.id, title: t.title, artist: t.user?.username || 'Hearthis',
-    thumbnail: t.artwork_url || '',
-    audioUrl: t.stream_url || t.preview_url,
-    source: 'Hearthis'
-  })).filter(t => t.audioUrl);
-}
-
-// 3. ITUNES (без ключа)
-async function searchiTunes(query) {
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=10`;
-  const res = await fetch(url); if (!res.ok) throw new Error('iTunes HTTP ' + res.status);
-  const data = await res.json();
-  return (data.results || []).map(t => ({
-    id: 'itunes-' + t.trackId, title: t.trackName, artist: t.artistName,
-    thumbnail: t.artworkUrl100, audioUrl: t.previewUrl, source: 'iTunes'
-  })).filter(t => t.audioUrl);
-}
-
-// 4. DEEZER (через прокси)
-async function searchDeezer(query) {
-  const deezerUrl = `https://api.deezer.com/search?q=${encodeURIComponent(query)}`;
-  const res = await fetch(CORS_PROXY + encodeURIComponent(deezerUrl));
-  if (!res.ok) throw new Error('Deezer HTTP ' + res.status);
-  const data = await res.json();
-  return (data.data || []).map(t =
+async function getAudiusTrending(){
+  const urls=[
+    `https://api.audius.co/v1/tra
